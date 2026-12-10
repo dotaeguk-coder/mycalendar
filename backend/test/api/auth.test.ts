@@ -71,7 +71,8 @@ describe('BE-02 · BE-03 인증 API', () => {
     assert.match(cookie.value, /^[A-Za-z0-9_-]{43}$/);
     assert.match(cookie.raw, /;\s*HttpOnly/i);
     assert.match(cookie.raw, /;\s*Secure/i);
-    assert.match(cookie.raw, /;\s*SameSite=Lax/i);
+    assert.match(cookie.raw, /;\s*SameSite=None/i);
+    assert.match(cookie.raw, /;\s*Partitioned/i);
     assert.match(cookie.raw, /;\s*Path=\/api\/v1\/auth(;|$)/i);
 
     const { rows } = await pool.query(

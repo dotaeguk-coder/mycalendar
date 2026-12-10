@@ -3,15 +3,16 @@
 #
 # | 항목        | 내용       |
 # |-------------|------------|
-# | 문서 버전   | v0.2       |
+# | 문서 버전   | v0.3       |
 # | 상태        | 초안       |
-# | 최종 수정일 | 2026-12-09 |
+# | 최종 수정일 | 2026-12-10 |
 #
 # 변경 이력
 # | 버전 | 일자       | 작성자 | 변경 내용 |
 # |------|------------|--------|-----------|
 # | v0.1 | 2026-12-09 |        | 최초 작성 |
 # | v0.2 | 2026-12-09 |        | docs 대비 불일치 수정 |
+# | v0.3 | 2026-12-10 |        | Refresh 쿠키 SameSite=Lax → None·Partitioned (프론트·백엔드 분리 배포에서 새로고침 시 로그아웃 해결) |
 #
 # 근거 문서: docs/1-domain-definition.md, 2-prd.md, 3-user-scenario.md, 4-wireframes.md,
 #            5-project-principle.md, 6-arch-diagram.md, 7-erd.md, 7-schema.sql, 8-plan.md
@@ -21,15 +22,15 @@
 openapi: 3.1.0
 info:
   title: MyCalendar API
-  version: 0.2.0
+  version: 0.3.0
   description: |
     카테고리 기반 개인 일정 관리와 "요청 → 승인" 방식의 카테고리 단위 일정 공유 API.
 
     | 항목 | 내용 |
     |---|---|
-    | 문서 버전 | v0.2 |
+    | 문서 버전 | v0.3 |
     | 상태 | 초안 |
-    | 최종 수정일 | 2026-12-09 |
+    | 최종 수정일 | 2026-12-10 |
 
     ## 변경 이력
 
@@ -37,6 +38,7 @@ info:
     |---|---|---|---|
     | v0.1 | 2026-12-09 | | 최초 작성 |
     | v0.2 | 2026-12-09 | | docs 대비 불일치 수정 |
+    | v0.3 | 2026-12-10 | | Refresh 쿠키 SameSite=Lax → None·Partitioned (프론트·백엔드 분리 배포에서 새로고침 시 로그아웃 해결) |
 
     ## 공통 규약
 
@@ -46,7 +48,7 @@ info:
     | 필드·쿼리 | JSON 필드·쿼리 파라미터는 camelCase, 복수 값은 파라미터 반복(`status=OVERDUE&status=IN_PROGRESS`) | N-06 |
     | 열거값 | 영문 UPPER_SNAKE_CASE (한국어 라벨은 프론트 책임) | N-04, N-03 |
     | 시각·날짜 | 시각은 ISO 8601 UTC(`2026-12-14T15:00:00Z`), 날짜는 `YYYY-MM-DD`, 시간 입력은 `HH:mm` | N-06, P-07 |
-    | 인증 | Access Token = `Authorization: Bearer <JWT>`(HS256, `sub`·`exp`만, 15분). Refresh Token = 웹은 HttpOnly·Secure·SameSite=Lax 쿠키 `refreshToken`(Path=`/api/v1/auth`, 14일), 모바일은 본문. 서버는 쿠키와 본문 둘 다 받는다 | NFR-13~NFR-15, S-03, S-04, PA-07 |
+    | 인증 | Access Token = `Authorization: Bearer <JWT>`(HS256, `sub`·`exp`만, 15분). Refresh Token = 웹은 HttpOnly·Secure·SameSite=None·Partitioned 쿠키 `refreshToken`(Path=`/api/v1/auth`, 14일), 모바일은 본문. 서버는 쿠키와 본문 둘 다 받는다 | NFR-13~NFR-15, S-03, S-04, PA-07 |
     | 인증 제외 | `signup`·`login`·`refresh`·`logout` 4개만. 그 밖은 토큰 없으면 401 `AUTH_REQUIRED` | BR-01, L-10 |
     | 타임존 | 보호 API는 `X-Timezone`(IANA 이름) 헤더 필수. 없거나 잘못되면 400 `TIMEZONE_INVALID` | S-13, NFR-09, BE-07 |
     | 권한 | 요청 시점 DB 상태로 판정. 타인 소유·열람 불가 리소스는 404 `*_NOT_FOUND`, 열람은 되지만 변경 불가인 공유 일정은 403 `SCHEDULE_READ_ONLY` | N-07, P-04, NFR-07, NFR-16 |
@@ -917,14 +919,14 @@ components:
       type: apiKey
       in: cookie
       name: refreshToken
-      description: 웹 Refresh Token 쿠키. HttpOnly·Secure·SameSite=Lax·Path=/api/v1/auth, 유효 14일 (NFR-14, NFR-15, S-04). 모바일은 대신 요청 본문 `refreshToken`을 쓴다.
+      description: 웹 Refresh Token 쿠키. HttpOnly·Secure·SameSite=None·Partitioned·Path=/api/v1/auth, 유효 14일 (NFR-14, NFR-15, S-04). 모바일은 대신 요청 본문 `refreshToken`을 쓴다.
 
   headers:
     SetRefreshCookie:
-      description: "웹(`clientType` 없음 또는 `WEB`)일 때만 붙는다. 예: `refreshToken=<값>; HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=1209600`"
+      description: "웹(`clientType` 없음 또는 `WEB`)일 때만 붙는다. 예: `refreshToken=<값>; HttpOnly; Secure; SameSite=None; Partitioned; Path=/api/v1/auth; Max-Age=1209600`"
       schema: { type: string }
     ClearRefreshCookie:
-      description: "Refresh Token 쿠키 삭제. 예: `refreshToken=; HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=0`"
+      description: "Refresh Token 쿠키 삭제. 예: `refreshToken=; HttpOnly; Secure; SameSite=None; Partitioned; Path=/api/v1/auth; Max-Age=0`"
       schema: { type: string }
 
   parameters:

@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |------|------|
-| 문서 버전 | v0.2 |
+| 문서 버전 | v0.3 |
 | 상태 | 초안 |
 | 최종 수정일 | 2026-12-10 |
 
@@ -12,6 +12,7 @@
 |------|------|--------|-----------|
 | v0.1 | 2026-12-08 | | 최초 작성 (초안) |
 | v0.2 | 2026-12-10 | | N-05 PK 기본값을 `uuidv7()`에서 `gen_random_uuid()`로 변경 |
+| v0.3 | 2026-12-10 | | S-04 Refresh 쿠키 SameSite=Lax → None·Partitioned (프론트·백엔드 분리 배포에서 새로고침 시 로그아웃 해결) |
 
 > 표기: **[결정]** 도메인 정의서·PRD에 이미 정해진 내용 / **[가정]** 이 문서에서 제안한 내용(근거 한 줄 포함, 확인 필요).
 > 원칙 ID: P(공통) / L(의존성·레이어) / N(네이밍) / T(테스트·품질) / S(설정·보안·운영). 규칙·요구사항 본문은 복사하지 않고 BR/FR/NFR/R/UC ID로만 참조한다.
@@ -156,7 +157,7 @@ flowchart LR
 | S-01 | `process.env`는 `src/config.ts` 한 곳에서만 읽고, 시작 시 필수 값 누락·형식 오류면 즉시 종료한다. 로컬은 Node 내장 `--env-file=.env`를 쓴다(dotenv 불필요). | P-01 |
 | S-02 | 비밀(`.env`)은 커밋하지 않고, 키 이름만 담은 `.env.example`을 커밋한다. 운영 값은 호스팅의 환경변수 설정에 둔다. 백엔드 필수 키: `DATABASE_URL`, `JWT_ACCESS_SECRET`, `CORS_ORIGIN`, `PORT`, `NODE_ENV`. 선택 키(기본값 있음): `ACCESS_TOKEN_TTL_SECONDS`(900), `REFRESH_TOKEN_TTL_DAYS`(14). 프론트는 `VITE_API_BASE_URL`만 두며 비밀을 넣지 않는다(번들에 노출됨). | NFR-13 |
 | S-03 | Access Token: HS256, 서명 키는 32바이트 이상 무작위 값, 검증 시 알고리즘 고정, 페이로드는 `sub`(사용자 ID)·`exp`만. 서명 키 교체 = 전체 재로그인으로 감수한다. | NFR-06, NFR-13 |
-| S-04 | Refresh Token: `crypto.randomBytes(32)` 무작위 값, DB에는 SHA-256 해시만 저장(고엔트로피라 bcrypt 불필요), 재발급은 한 트랜잭션에서 폐기+발급. 웹 쿠키는 HttpOnly·Secure·SameSite=Lax, **Path=`/api/v1/auth`**(재발급과 로그아웃 모두 쿠키를 받아야 하므로). 서버는 쿠키와 본문 둘 다에서 받는다. 재사용 감지는 P1. | NFR-14, NFR-15, NFR-16, FR-01 ⑤ |
+| S-04 | Refresh Token: `crypto.randomBytes(32)` 무작위 값, DB에는 SHA-256 해시만 저장(고엔트로피라 bcrypt 불필요), 재발급은 한 트랜잭션에서 폐기+발급. 웹 쿠키는 HttpOnly·Secure·SameSite=None·Partitioned(분리 배포로 교차 사이트 요청이므로), **Path=`/api/v1/auth`**(재발급과 로그아웃 모두 쿠키를 받아야 하므로). 서버는 쿠키와 본문 둘 다에서 받는다. 재사용 감지는 P1. | NFR-14, NFR-15, NFR-16, FR-01 ⑤ |
 | S-05 | 비밀번호는 bcrypt(cost 12)로만 저장한다 [가정: NFR-05 허용 방식 중 설정이 가장 단순]. | NFR-05 |
 | S-06 | CORS는 `CORS_ORIGIN` 하나만 허용하고 `credentials: true`. 와일드카드 금지. | PRD 7장 |
 | S-07 | 운영은 HTTPS만 허용한다. 프록시 뒤에서는 `trust proxy`를 설정해 Secure 쿠키가 동작하게 한다. | NFR-06 |

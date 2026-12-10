@@ -8,7 +8,10 @@ const COOKIE_NAME = 'refreshToken';
 const COOKIE_OPTIONS: CookieOptions = {
   httpOnly: true,
   secure: true,
-  sameSite: 'lax',
+  // 프론트·백엔드가 다른 사이트(*.vercel.app)로 분리 배포돼 Lax면 쿠키가 저장·전송되지 않는다.
+  // None으로 교차 사이트 전송을 허용하되 Partitioned(CHIPS)로 프론트 사이트에서만 쓰이게 묶는다.
+  sameSite: 'none',
+  partitioned: true,
   path: '/api/v1/auth',
 };
 

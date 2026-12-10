@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |------|------|
-| 문서 버전 | v0.1 |
+| 문서 버전 | v0.2 |
 | 상태 | 초안 |
 | 작성일 | 2026-12-08 |
 
@@ -11,6 +11,7 @@
 | 버전 | 일자 | 작성자 | 변경 내용 |
 |------|------|--------|-----------|
 | v0.1 | 2026-12-08 | | 최초 작성 (초안) |
+| v0.2 | 2026-12-10 | | BE-02 완료 조건의 Refresh 쿠키 SameSite=Lax → None·Partitioned (프론트·백엔드 분리 배포에서 새로고침 시 로그아웃 해결), DB-01 uuid 기본값 문구 변경 |
 
 > 표기: 이 문서는 규칙·요구사항 본문을 복사하지 않고 FR/NFR/BR/UC/SC/WF/원칙(P·L·N·T·S)/AA/EQ ID로만 참조한다. 이 문서에서 새로 정한 가정은 **PA-xx**로 붙인다(9.2).
 > 미결 사항(PQ-01~03, AQ-01~05, EQ-07, EQ-09)은 각 문서의 권장안대로 진행한다고 전제한다(9.1).
@@ -232,13 +233,13 @@
 **수행 작업**
 - `POST /api/v1/auth/signup`: 아이디(영문·숫자 4~20자), 비밀번호(8자 이상), 표시 이름(1~20자) 검증 → 한 트랜잭션에서 사용자 + '기본' 카테고리 생성(BR-03) → 토큰 발급(FR-01 ⑥). '기본' 카테고리 INSERT는 identity 모듈의 자기 repository SQL로 한다(PA-15).
 - `POST /api/v1/auth/login`: bcrypt cost 12 비교(S-05). 아이디 없음·비밀번호 틀림·탈퇴 사용자를 같은 401로 응답한다.
-- 토큰: Access = HS256, 클레임은 `sub`·`exp`만, 15분(S-03). Refresh = 32바이트 무작위, DB에는 SHA-256만, `expires_at = 발급 시점 + 14일`(EQ-03). 웹은 `HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth` 쿠키(S-04, AQ-01), 모바일은 본문(PA-07). 응답 본문에 `accessToken`과 `user { id, loginId, displayName }`(PA-06).
+- 토큰: Access = HS256, 클레임은 `sub`·`exp`만, 15분(S-03). Refresh = 32바이트 무작위, DB에는 SHA-256만, `expires_at = 발급 시점 + 14일`(EQ-03). 웹은 `HttpOnly; Secure; SameSite=None; Partitioned; Path=/api/v1/auth` 쿠키(S-04, AQ-01), 모바일은 본문(PA-07). 응답 본문에 `accessToken`과 `user { id, loginId, displayName }`(PA-06).
 - `POST /api/v1/auth/refresh`: 쿠키 또는 본문의 토큰으로 한 트랜잭션에서 `UPDATE … SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > now()` → 1행이면 새 토큰 발급, 아니면 401(D-3). 로그인·재발급 때 그 사용자의 만료 토큰 행을 지운다(EQ-06).
 - `POST /api/v1/auth/logout`: 토큰 폐기 + 쿠키 삭제, 토큰이 없어도 204.
 - 인증 미들웨어: 위 4개 경로를 뺀 모든 `/api/v1` 경로에 적용, 알고리즘 고정 검증 후 `req.userId`만 설정(L-10).
 
 **완료 조건**
-- [x] 올바른 가입 요청 → 201, 본문에 `accessToken`·`user`, `Set-Cookie`에 HttpOnly·Secure·SameSite=Lax·Path=/api/v1/auth. DB에 그 사용자의 카테고리가 '기본' 1개만 있다(SC-01 R1, FR-01 ①⑥).
+- [x] 올바른 가입 요청 → 201, 본문에 `accessToken`·`user`, `Set-Cookie`에 HttpOnly·Secure·SameSite=None·Partitioned·Path=/api/v1/auth. DB에 그 사용자의 카테고리가 '기본' 1개만 있다(SC-01 R1, FR-01 ①⑥).
 - [x] 이미 있는 아이디로 가입 → 409 `USER_LOGIN_ID_TAKEN`, users 행 수 변화 없음(SC-01 E1·R3).
 - [x] 아이디 'abc'·'user_a', 비밀번호 7자, 표시 이름 ''·21자 → 400 `VALIDATION_ERROR`(SC-01 E2).
 - [x] 없는 아이디와 틀린 비밀번호 로그인이 같은 401 `AUTH_INVALID_CREDENTIALS`와 같은 메시지를 반환한다(WF-01).

@@ -91,7 +91,7 @@ TA=$(j d.accessToken)
 A_ID=$(j d.user.id)
 is "R5 가입 응답에 accessToken, WEB 이라 refreshToken 본문 없음" "!!d.accessToken && !d.refreshToken"
 COOKIE=$(grep -i '^set-cookie: refreshToken=' headers)
-for attr in HttpOnly Secure SameSite=Lax Path=/api/v1/auth; do
+for attr in HttpOnly Secure SameSite=None Partitioned Path=/api/v1/auth; do
   case "$COOKIE" in *"$attr"*) pass "Refresh 쿠키 속성 $attr" ;; *) fail "Refresh 쿠키 속성 $attr" "$COOKIE" ;; esac
 done
 call GET /categories "$TA"
