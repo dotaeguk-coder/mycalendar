@@ -54,3 +54,6 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(errorHandler);
   return app;
 }
+
+// Vercel은 이 파일을 진입점으로 잡고 기본 내보내기(Express 앱)를 요청 핸들러로 쓴다. 로컬 실행은 server.ts가 맡는다.
+export default createApp();
