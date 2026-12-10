@@ -1,3 +1,8 @@
+# test 디렉토리 제외
+test/**/*.md
+test/**/screenshot
+test/.e2e
+
 # Logs
 logs
 *.log
