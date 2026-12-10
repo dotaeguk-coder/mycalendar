@@ -1,0 +1,115 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: var(--sheet-max-w);
+  margin: 0 auto;
+  padding: var(--sp-4);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.error {
+  font: var(--t-small);
+  color: var(--c-error);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--c-surface);
+  border-radius: var(--r-panel);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--touch-min);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cat-icon-size);
+  height: var(--cat-icon-size);
+  border-radius: 50%;
+  background: var(--ev-me);
+  color: var(--c-on-color);
+  font: var(--t-small);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  flex: none;
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.locked {
+  flex: none;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--c-chip-bg);
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.actions {
+  position: relative;
+  flex: none;
+}
+
+/* 모바일: ⋯ 로 펼치는 드롭다운 */
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: var(--z-topbar);
+  display: none;
+  flex-direction: column;
+  gap: var(--sp-2);
+  /* 기준 상자(⋯ 버튼) 폭에 맞춰 줄어들지 않게 내용 폭을 쓴다. */
+  width: max-content;
+  padding: var(--sp-2);
+  white-space: nowrap;
+  border-radius: var(--r-input);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-2);
+}
+
+.menu[data-open='true'] {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .more {
+    display: none;
+  }
+
+  .menu,
+  .menu[data-open] {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}

@@ -93,6 +93,8 @@ servers:
   - url: /api/v1
     description: 동일 출처(로컬은 Vite `/api` 프록시, PA-10) 기준 상대 경로
 tags:
+  - name: health
+    description: 서버·외부 리소스 상태 확인
   - name: auth
     description: 회원가입·로그인·토큰 재발급·로그아웃 (FR-01)
   - name: account
@@ -109,6 +111,27 @@ security:
   - bearerAuth: []
 
 paths:
+  # ---------------------------------------------------------------- health
+  /health:
+    get:
+      tags: [health]
+      operationId: getHealth
+      summary: 헬스 체크 (서버와 DB 연결 상태)
+      description: |
+        인증·`X-Timezone` 헤더 없이 호출한다. 각 외부 리소스(현재 DB)를 항목당 최대 2초 안에 확인한다.
+        모두 `up`이면 200 `ok`, 하나라도 `down`이면 503 `degraded`. 에러 상세는 응답에 넣지 않는다.
+      security: []
+      responses:
+        '200':
+          description: 모든 리소스 정상
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+        '503':
+          description: 하나 이상의 리소스 연결 실패
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
   # ------------------------------------------------------------------ auth
   /auth/signup:
     post:
@@ -1033,6 +1056,20 @@ components:
 
   schemas:
     # ---------------------------------------------------------- 공통·열거
+    Health:
+      type: object
+      required: [status, checks]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        checks:
+          type: object
+          description: 리소스 이름(`database` 등) → 상태
+          additionalProperties:
+            type: object
+            required: [status, latencyMs]
+            properties:
+              status: { type: string, enum: [up, down] }
+              latencyMs: { type: integer }
     Error:
       type: object
       required: [error]

@@ -1,0 +1,105 @@
+/*
+ * 디자인 토큰 (docs/9.style.md 4~6장). 색·치수는 여기서만 정의하고 컴포넌트 CSS는 변수만 참조한다(ST-02).
+ * 브레이크포인트(CSS 변수는 @media에서 쓸 수 없어 주석으로 한 곳에 정의): 모바일 < 768px / 태블릿 768~1023px / 데스크톱 >= 1024px.
+ * 컴포넌트 CSS는 모바일 기본 -> @media (min-width: 768px) -> @media (min-width: 1024px) 순으로 덮어쓴다.
+ */
+:root {
+  /* 기본 색 */
+  --c-bg: #f8fafd;
+  --c-surface: #ffffff;
+  --c-border: #dadce0;
+  --c-text: #202124;
+  --c-text-sub: #5f6368;
+  --c-text-disabled: #9aa0a6;
+  --c-primary: #1a73e8;
+  --c-primary-weak: #e8f0fe;
+  --c-on-color: #ffffff;
+  --c-hover: rgba(0, 0, 0, 0.04);
+  --c-chip-bg: #f1f3f4;
+
+  /* 일정 색 (FR-33) */
+  --ev-me: #7986cb;
+  --sharer-1: #33b679;
+  --sharer-2: #f6bf26;
+  --sharer-3: #e67c73;
+  --sharer-4: #039be5;
+  --sharer-5: #8e24aa;
+  --sharer-6: #f4511e;
+
+  /* 진행 상태 색 */
+  --st-not-started-bg: #f1f3f4;
+  --st-not-started-text: #5f6368;
+  --st-in-progress-bg: #e8f0fe;
+  --st-in-progress-text: #1967d2;
+  --st-completed-bg: #e6f4ea;
+  --st-completed-text: #137333;
+  --st-overdue-bg: #fce8e6;
+  --st-overdue-text: #c5221f;
+
+  /* 피드백 색 */
+  --c-error: #d93025;
+  --c-success: #188038;
+  --c-focus: #1a73e8;
+  --c-skeleton: #e8eaed;
+  --c-scrim: rgba(32, 33, 36, 0.4);
+  --c-toast-bg: #323232;
+
+  /* 타이포 */
+  --font-family:
+    'Pretendard', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --t-title: 400 22px/1.2 var(--font-family);
+  --t-heading: 500 18px/1.5 var(--font-family);
+  --t-body: 400 14px/1.5 var(--font-family);
+  --t-body-strong: 500 14px/1.2 var(--font-family);
+  --t-small: 500 12px/1.2 var(--font-family);
+  --t-caption: 400 11px/1.2 var(--font-family);
+
+  /* 간격·치수 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --topbar-h: 64px;
+  --topbar-h-mobile: 56px;
+  --tabbar-h: 56px;
+  --sidebar-w: 256px;
+  --checkbox-size: 18px;
+  --row-min-h: 56px;
+  --event-h: 22px;
+  --event-icon-size: 14px;
+  --dot-size: 8px;
+  --ev-done-opacity: 0.6;
+  --content-max-w: 1200px;
+  --touch-min: 44px;
+  --btn-h: 40px;
+  --btn-h-sm: 36px;
+  --input-h: 40px;
+  --icon-btn: 40px;
+  --badge-size: 18px;
+  --card-max-w: 400px;
+  --dialog-max-w: 400px;
+  --skeleton-line-h: 16px;
+  --focus-ring-w: 2px;
+  --focus-ring-offset: 2px;
+  --cat-icon-size: 24px;
+  --badge-pad-y: 2px;
+  --sheet-max-w: 560px;
+
+  /* 모서리 */
+  --r-panel: 16px;
+  --r-bar: 4px;
+  --r-pill: 999px;
+  --r-input: 8px;
+
+  /* 그림자 3단계 */
+  --shadow-1: 0 1px 2px rgba(60, 64, 67, 0.3);
+  --shadow-2: 0 2px 6px rgba(60, 64, 67, 0.25);
+  --shadow-3: 0 8px 24px rgba(60, 64, 67, 0.3);
+
+  /* z-index */
+  --z-topbar: 10;
+  --z-tabbar: 10;
+  --z-toast: 30;
+  --z-dialog: 40;
+}

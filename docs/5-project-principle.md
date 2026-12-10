@@ -153,7 +153,7 @@ flowchart LR
 | ID | 원칙 | 근거 |
 |---|---|---|
 | S-01 | `process.env`는 `src/config.ts` 한 곳에서만 읽고, 시작 시 필수 값 누락·형식 오류면 즉시 종료한다. 로컬은 Node 내장 `--env-file=.env`를 쓴다(dotenv 불필요). | P-01 |
-| S-02 | 비밀(`.env`)은 커밋하지 않고, 키 이름만 담은 `.env.example`을 커밋한다. 운영 값은 호스팅의 환경변수 설정에 둔다. 백엔드 필수 키: `DATABASE_URL`, `JWT_ACCESS_SECRET`, `CORS_ORIGIN`, `PORT`, `NODE_ENV`. 프론트는 `VITE_API_BASE_URL`만 두며 비밀을 넣지 않는다(번들에 노출됨). | NFR-13 |
+| S-02 | 비밀(`.env`)은 커밋하지 않고, 키 이름만 담은 `.env.example`을 커밋한다. 운영 값은 호스팅의 환경변수 설정에 둔다. 백엔드 필수 키: `DATABASE_URL`, `JWT_ACCESS_SECRET`, `CORS_ORIGIN`, `PORT`, `NODE_ENV`. 선택 키(기본값 있음): `ACCESS_TOKEN_TTL_SECONDS`(900), `REFRESH_TOKEN_TTL_DAYS`(14). 프론트는 `VITE_API_BASE_URL`만 두며 비밀을 넣지 않는다(번들에 노출됨). | NFR-13 |
 | S-03 | Access Token: HS256, 서명 키는 32바이트 이상 무작위 값, 검증 시 알고리즘 고정, 페이로드는 `sub`(사용자 ID)·`exp`만. 서명 키 교체 = 전체 재로그인으로 감수한다. | NFR-06, NFR-13 |
 | S-04 | Refresh Token: `crypto.randomBytes(32)` 무작위 값, DB에는 SHA-256 해시만 저장(고엔트로피라 bcrypt 불필요), 재발급은 한 트랜잭션에서 폐기+발급. 웹 쿠키는 HttpOnly·Secure·SameSite=Lax, **Path=`/api/v1/auth`**(재발급과 로그아웃 모두 쿠키를 받아야 하므로). 서버는 쿠키와 본문 둘 다에서 받는다. 재사용 감지는 P1. | NFR-14, NFR-15, NFR-16, FR-01 ⑤ |
 | S-05 | 비밀번호는 bcrypt(cost 12)로만 저장한다 [가정: NFR-05 허용 방식 중 설정이 가장 단순]. | NFR-05 |

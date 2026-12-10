@@ -1,0 +1,90 @@
+/* 로그인·가입 공용 */
+.page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--sp-6) 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-6) var(--sp-4);
+  background: var(--c-surface);
+}
+
+.logo {
+  font: var(--t-title);
+  text-align: center;
+}
+
+.notice {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-input);
+  background: var(--c-primary-weak);
+  color: var(--c-text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  color: var(--c-text-sub);
+}
+
+.input {
+  width: 100%;
+  height: var(--input-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-input);
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.input:focus {
+  border-color: var(--c-focus);
+  outline: var(--focus-ring-w) solid var(--c-focus);
+  outline-offset: 0;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--c-error);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.hint {
+  font: var(--t-caption);
+  color: var(--c-text-sub);
+}
+
+.error {
+  font: var(--t-small);
+  color: var(--c-error);
+}
+
+.footer {
+  text-align: center;
+  color: var(--c-text-sub);
+}
+
+@media (min-width: 768px) {
+  .page {
+    align-items: center;
+    padding: var(--sp-6);
+  }
+
+  .card {
+    max-width: var(--card-max-w);
+    padding: var(--sp-6);
+    border-radius: var(--r-panel);
+  }
+}

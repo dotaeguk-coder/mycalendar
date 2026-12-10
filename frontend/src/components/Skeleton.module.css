@@ -1,0 +1,16 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.line {
+  height: var(--skeleton-line-h);
+  border-radius: var(--r-input);
+  background: var(--c-skeleton);
+}
+
+.line:last-child {
+  width: 60%;
+}

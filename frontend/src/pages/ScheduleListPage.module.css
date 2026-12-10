@@ -1,0 +1,189 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: var(--sp-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.sortField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--c-text-sub);
+  text-align: center;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--c-surface);
+  border-radius: var(--r-panel);
+}
+
+/* 모바일: 2줄 카드. 1줄째 토글·아이콘/칩, 2줄째 링크 전체 */
+.row {
+  display: grid;
+  grid-template-columns: var(--touch-min) minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--row-min-h);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.check {
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0 auto;
+  accent-color: var(--c-primary);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cat-icon-size);
+  height: var(--cat-icon-size);
+  border-radius: 50%;
+  background: var(--ev-me);
+  color: var(--c-on-color);
+  font: var(--t-small);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--badge-pad-y) var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--c-chip-bg);
+  color: var(--c-text-sub);
+  font: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.dot {
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-radius: 50%;
+}
+
+.link {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  min-width: 0;
+  min-height: var(--touch-min);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.name {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.period,
+.category {
+  min-width: 0;
+  color: var(--c-text-sub);
+  font: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .layout > :first-child {
+    flex: none;
+    width: var(--sidebar-w);
+  }
+
+  .main {
+    flex: 1;
+  }
+
+  .row {
+    grid-template-columns: var(--touch-min) auto minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+
+  .readOnly {
+    display: none;
+  }
+
+  .link {
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: var(--sp-3);
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

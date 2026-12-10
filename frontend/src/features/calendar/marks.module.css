@@ -1,0 +1,16 @@
+/* 색 마크 공용(범례·모바일 그리드·시트). 내 일정 원, 공유자 채운 마름모(RS-03, RS-05). 색은 inline background로 받는다. */
+.dot,
+.diamond {
+  display: inline-block;
+  flex: none;
+  width: var(--dot-size);
+  height: var(--dot-size);
+}
+
+.dot {
+  border-radius: 50%;
+}
+
+.diamond {
+  transform: rotate(45deg);
+}

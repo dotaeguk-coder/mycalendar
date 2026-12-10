@@ -1,0 +1,73 @@
+/* 일정 폼·상세 공용 시트. 모바일: 전체 화면 + 하단 고정 바, 768 이상: 가운데 카드 */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface);
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  overflow-y: auto;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.notice {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-input);
+  background: var(--c-primary-weak);
+  color: var(--c-text);
+}
+
+.error {
+  font: var(--t-small);
+  color: var(--c-error);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    position: static;
+    max-width: var(--sheet-max-w);
+    margin: var(--sp-6) auto;
+    border-radius: var(--r-panel);
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+  }
+
+  .body {
+    overflow-y: visible;
+  }
+}

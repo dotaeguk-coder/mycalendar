@@ -1,0 +1,85 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  background: var(--c-scrim);
+}
+
+.dialog {
+  width: 100%;
+  max-width: var(--dialog-max-w);
+  padding: var(--sp-6);
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-3);
+}
+
+.title {
+  font: var(--t-heading);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: var(--sp-2);
+  color: var(--c-text-sub);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-2);
+  margin-top: var(--sp-6);
+}
+
+.cancel,
+.confirm,
+.danger {
+  min-height: var(--touch-min);
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  font: var(--t-body-strong);
+}
+
+.cancel {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.confirm {
+  background: var(--c-primary);
+  color: var(--c-on-color);
+}
+
+.danger {
+  background: var(--c-error);
+  color: var(--c-on-color);
+}
+
+.confirm:disabled,
+.danger:disabled {
+  background: var(--c-border);
+  color: var(--c-text-disabled);
+}
+
+.cancel:hover {
+  background: var(--c-primary-weak);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .cancel,
+  .confirm,
+  .danger {
+    min-height: var(--btn-h);
+  }
+}

@@ -1,0 +1,91 @@
+/* 라이브러리 스타일 매핑은 이 파일에서만 한다(ST-05, L-15). 색·치수는 tokens.css 변수만 참조한다. */
+.calendar {
+  padding: var(--sp-2);
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+
+  --fc-classic-primary: var(--c-primary);
+  --fc-classic-primary-foreground: var(--c-on-color);
+  --fc-classic-event: var(--ev-me);
+  --fc-classic-event-contrast: var(--c-on-color);
+  --fc-classic-today: var(--c-primary-weak);
+  --fc-classic-now: var(--c-error);
+  --fc-classic-background: var(--c-surface);
+  --fc-classic-foreground: var(--c-text);
+  --fc-classic-muted-foreground: var(--c-text-sub);
+  --fc-classic-faint-foreground: var(--c-text-disabled);
+  --fc-classic-border: var(--c-border);
+  --fc-classic-strong-border: var(--c-border);
+  --fc-classic-button: var(--c-surface);
+  --fc-classic-button-border: var(--c-border);
+  --fc-classic-button-strong: var(--c-primary-weak);
+  --fc-classic-button-strong-border: var(--c-primary);
+  --fc-classic-button-outline: var(--c-focus);
+  --fc-classic-button-foreground: var(--c-text);
+  --fc-classic-highlight: var(--c-primary-weak);
+  --fc-classic-faint: var(--c-hover);
+  --fc-classic-muted: var(--c-chip-bg);
+  --fc-classic-strong: var(--c-skeleton);
+
+  min-width: 0;
+  overflow-x: auto;
+  font: var(--t-small);
+}
+
+/* 일정 막대(ST-40~45). 색은 이벤트의 color/textColor가 라이브러리 변수로 들어온다. */
+.event {
+  min-height: var(--event-h);
+  border-radius: var(--r-bar);
+  font: var(--t-small);
+}
+
+.done {
+  opacity: var(--ev-done-opacity);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding: 0 var(--sp-1);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--event-icon-size);
+  height: var(--event-icon-size);
+  border-radius: 50%;
+  background: var(--c-hover);
+  font: var(--t-caption);
+}
+
+.time {
+  flex: none;
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  font: var(--t-small);
+  color: var(--c-text-sub);
+}
+
+@media (min-width: 768px) {
+  .calendar {
+    padding: var(--sp-4);
+  }
+}
+
+/* 드래그할 수 있는 내 일정만 grab(ST-46) */
+.draggable {
+  cursor: grab;
+}

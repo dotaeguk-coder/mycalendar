@@ -1,0 +1,57 @@
+/* 입력·필드·힌트·오류·카운터 공용 (9.style.md ST-50~52) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  border: 0;
+  color: var(--c-text-sub);
+}
+
+.input {
+  width: 100%;
+  height: var(--input-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-input);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+}
+
+textarea.input {
+  height: auto;
+  min-height: calc(var(--input-h) * 2);
+  padding: var(--sp-2) var(--sp-3);
+  resize: vertical;
+}
+
+.input:focus {
+  border-color: var(--c-focus);
+  outline: var(--focus-ring-w) solid var(--c-focus);
+  outline-offset: 0;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--c-error);
+}
+
+.input:disabled {
+  color: var(--c-text-disabled);
+}
+
+.hint {
+  font: var(--t-caption);
+  color: var(--c-text-sub);
+}
+
+.error {
+  font: var(--t-small);
+  color: var(--c-error);
+}
+
+.counter {
+  font: var(--t-caption);
+  color: var(--c-text-sub);
+  text-align: right;
+}

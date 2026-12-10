@@ -1,0 +1,36 @@
+/* 모바일: 전체 화면. 768 이상: 구역 안 인라인 */
+.form {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  overflow-y: auto;
+  padding: var(--sp-4);
+  background: var(--c-surface);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.counter[data-limit] {
+  color: var(--c-error);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 768px) {
+  .form {
+    position: static;
+    z-index: auto;
+    overflow: visible;
+    padding: 0;
+  }
+}

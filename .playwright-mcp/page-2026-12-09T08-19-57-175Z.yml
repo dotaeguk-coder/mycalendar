@@ -1,0 +1,15 @@
+- generic [ref=f82e2]:
+  - generic [ref=f82e4]:
+    - heading "MyCalendar" [level=1] [ref=f82e5]
+    - generic [ref=f82e6]:
+      - generic [ref=f82e7]: 아이디
+      - textbox "아이디" [ref=f82e8]
+    - generic [ref=f82e9]:
+      - generic [ref=f82e10]: 비밀번호
+      - textbox "비밀번호" [ref=f82e11]
+    - button "로그인" [ref=f82e12] [cursor=pointer]
+    - paragraph [ref=f82e13]:
+      - text: 계정이 없나요?
+      - link "회원가입" [ref=f82e14] [cursor=pointer]:
+        - /url: /signup
+  - status

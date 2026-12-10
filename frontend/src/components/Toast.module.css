@@ -1,0 +1,28 @@
+.region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* 모바일은 하단 탭바 위 */
+  bottom: calc(var(--tabbar-h) + var(--sp-4));
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--sp-4);
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-input);
+  background: var(--c-toast-bg);
+  color: var(--c-on-color);
+  font: var(--t-body);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .region {
+    bottom: var(--sp-6);
+  }
+}

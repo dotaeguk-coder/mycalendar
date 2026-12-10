@@ -1,0 +1,90 @@
+/* 공용 버튼 모양(9.style.md 7.2). 컴포넌트·페이지에서 composes 대신 클래스로 직접 사용한다. */
+.primary,
+.outlined,
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* flex 안에서는 `+ ` 끝 공백이 사라지므로 기호와 글자 간격을 gap으로 준다. */
+  gap: var(--sp-1);
+  min-height: var(--btn-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  font: var(--t-body-strong);
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--c-primary);
+  color: var(--c-on-color);
+}
+
+.primary:disabled {
+  background: var(--c-border);
+  color: var(--c-text-disabled);
+}
+
+.outlined {
+  min-height: var(--btn-h-sm);
+  background: transparent;
+  border-color: var(--c-border);
+  color: var(--c-text);
+}
+
+.text {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.outlined:hover:not(:disabled),
+.text:hover:not(:disabled) {
+  background: var(--c-primary-weak);
+}
+
+.danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-h-sm);
+  padding: 0 var(--sp-4);
+  gap: var(--sp-1);
+  border: 1px solid var(--c-error);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-error);
+  font: var(--t-body-strong);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--c-hover);
+}
+
+.danger:disabled {
+  border-color: var(--c-border);
+  color: var(--c-text-disabled);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-text-sub);
+  font: var(--t-heading);
+}
+
+.icon:hover:not(:disabled) {
+  background: var(--c-primary-weak);
+}
+
+@media (min-width: 768px) {
+  .icon {
+    width: var(--icon-btn);
+    height: var(--icon-btn);
+  }
+}

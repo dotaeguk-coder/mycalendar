@@ -1,0 +1,106 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: var(--focus-ring-w) solid var(--c-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.empty {
+  padding: var(--sp-4) 0;
+  color: var(--c-text-sub);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list li + li {
+  border-top: 1px solid var(--c-border);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--sp-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  text-align: left;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--cat-icon-size);
+  height: var(--cat-icon-size);
+  border-radius: 50%;
+  color: var(--c-on-color);
+  font: var(--t-small);
+}
+
+.text {
+  display: flex;
+  /* 좁은 폭에서는 제목을 줄이는 대신 시간·배지를 다음 줄로 넘긴다. */
+  flex: 1 1 50%;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.sharer {
+  flex: none;
+  color: var(--c-text-sub);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font: var(--t-small);
+  color: var(--c-text-sub);
+}
+
+.chip {
+  padding: var(--badge-pad-y) var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--c-chip-bg);
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.create {
+  align-self: flex-start;
+}

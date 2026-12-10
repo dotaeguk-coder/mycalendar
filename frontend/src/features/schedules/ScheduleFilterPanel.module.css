@@ -1,0 +1,85 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.toggle {
+  align-self: flex-start;
+}
+
+/* 모바일: 접힘이 기본. DOM은 유지하고 CSS로만 숨긴다. */
+.body {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+}
+
+.body[data-open='true'] {
+  display: flex;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--sp-1);
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--touch-min);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.check {
+  flex: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  accent-color: var(--c-primary);
+}
+
+@media (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+
+  .body,
+  .body[data-open] {
+    display: flex;
+  }
+
+  .group {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+}
+
+/* 기간 그룹: 날짜 입력 둘을 세로로 가득 채운다(ST-50) */
+.period {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-self: stretch;
+  gap: var(--sp-2);
+}

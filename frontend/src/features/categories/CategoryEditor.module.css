@@ -1,0 +1,14 @@
+.editor {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.row > input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}

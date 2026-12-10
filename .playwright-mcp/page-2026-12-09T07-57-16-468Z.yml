@@ -1,0 +1,23 @@
+- generic [ref=f49e2]:
+  - generic [ref=f49e3]:
+    - banner [ref=f49e4]:
+      - link "MyCalendar" [ref=f49e5] [cursor=pointer]:
+        - /url: /calendar
+      - navigation "주 메뉴" [ref=f49e6]:
+        - list [ref=f49e7]:
+          - listitem [ref=f49e8]:
+            - link "캘린더" [ref=f49e9] [cursor=pointer]:
+              - /url: /calendar
+          - listitem [ref=f49e10]:
+            - link "목록" [ref=f49e11] [cursor=pointer]:
+              - /url: /list
+          - listitem [ref=f49e12]:
+            - link "공유" [ref=f49e13] [cursor=pointer]:
+              - /url: /sharing
+          - listitem [ref=f49e14]:
+            - link "카테고리" [ref=f49e15] [cursor=pointer]:
+              - /url: /categories
+      - button "에이" [ref=f49e17] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f49e19]: ▾
+    - main [ref=f49e20]
+  - status

@@ -1,0 +1,172 @@
+/* 모바일 기본: 상단 로고+사용자 메뉴, 하단 탭바. 768 이상: 상단 메뉴. */
+.layout {
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-h-mobile);
+  padding: 0 var(--sp-4);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.logo {
+  font: var(--t-heading);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tabbar);
+  height: var(--tabbar-h);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+}
+
+.menus {
+  display: flex;
+  height: 100%;
+}
+
+.menuItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  height: 100%;
+  min-height: var(--touch-min);
+  color: var(--c-text-sub);
+  font: var(--t-body-strong);
+  text-decoration: none;
+}
+
+.menuLink[aria-current='page'] {
+  color: var(--c-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: var(--sp-1);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-size);
+  height: var(--badge-size);
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--c-error);
+  color: var(--c-on-color);
+  font: var(--t-caption);
+  text-decoration: none;
+}
+
+.user {
+  position: relative;
+}
+
+.userButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--touch-min);
+  max-width: 160px;
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font: var(--t-body-strong);
+}
+
+.userButton:hover {
+  background: var(--c-primary-weak);
+}
+
+.userName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 160px;
+  padding: var(--sp-1) 0;
+  border-radius: var(--r-input);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-2);
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: var(--t-body);
+  text-align: left;
+  text-decoration: none;
+}
+
+.dropdownItem:hover {
+  background: var(--c-hover);
+}
+
+.main {
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: var(--sp-4);
+  /* 하단 탭바에 가리지 않게 */
+  padding-bottom: calc(var(--tabbar-h) + var(--sp-4));
+}
+
+@media (min-width: 768px) {
+  .topbar {
+    height: var(--topbar-h);
+    gap: var(--sp-6);
+    padding: 0 var(--sp-6);
+  }
+
+  .nav {
+    position: static;
+    flex: 1;
+    height: auto;
+    background: transparent;
+    border-top: 0;
+  }
+
+  .menus {
+    gap: var(--sp-2);
+  }
+
+  .menuItem {
+    flex: none;
+  }
+
+  .menuLink {
+    padding: 0 var(--sp-3);
+  }
+
+  .main {
+    padding: var(--sp-6);
+  }
+}

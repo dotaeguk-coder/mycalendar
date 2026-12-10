@@ -1,0 +1,139 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-2);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* 모바일: 제목은 둘째 줄 전체 폭 */
+.title {
+  flex: 1 1 100%;
+  order: 1;
+  min-width: 0;
+  font: var(--t-title);
+  overflow-wrap: anywhere;
+}
+
+.views {
+  display: flex;
+  gap: var(--sp-1);
+  margin-left: auto;
+}
+
+.viewButton[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-weak);
+  color: var(--c-primary);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  font: var(--t-small);
+  color: var(--c-text-sub);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.empty {
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+/* 모바일: 등록 링크를 우하단 FAB(+만)로 */
+.create {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: calc(var(--tabbar-h) + var(--sp-4));
+  width: var(--tabbar-h);
+  height: var(--tabbar-h);
+  gap: var(--sp-1);
+  padding: 0;
+  box-shadow: var(--shadow-1);
+  font: var(--t-title);
+}
+
+.createText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: var(--sp-4);
+  }
+
+  .title {
+    flex: 1;
+    order: 0;
+    margin-left: var(--sp-2);
+  }
+
+  .views {
+    margin-left: 0;
+  }
+
+  .create {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0 var(--sp-4);
+    box-shadow: none;
+    font: var(--t-body-strong);
+  }
+
+  .createText {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .layout > :first-child {
+    flex: none;
+    width: var(--sidebar-w);
+  }
+
+  .main {
+    flex: 1;
+  }
+}

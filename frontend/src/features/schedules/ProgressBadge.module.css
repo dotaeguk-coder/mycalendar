@@ -1,0 +1,26 @@
+.badge {
+  display: inline-block;
+  padding: var(--badge-pad-y) var(--sp-2);
+  border-radius: var(--r-pill);
+  font: var(--t-small);
+}
+
+.NOT_STARTED {
+  background: var(--st-not-started-bg);
+  color: var(--st-not-started-text);
+}
+
+.IN_PROGRESS {
+  background: var(--st-in-progress-bg);
+  color: var(--st-in-progress-text);
+}
+
+.COMPLETED {
+  background: var(--st-completed-bg);
+  color: var(--st-completed-text);
+}
+
+.OVERDUE {
+  background: var(--st-overdue-bg);
+  color: var(--st-overdue-text);
+}

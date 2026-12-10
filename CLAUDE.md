@@ -17,6 +17,7 @@
 | ERD | `docs/7-erd.md` | 테이블·제약·인덱스, 쿼리 Q1~Q3, 미결 EQ |
 | DB 스키마 | `docs/7-schema.sql` | PostgreSQL 18 DDL (7-erd.md 부록 A 기준) |
 | 구현 실행 계획 | `docs/8-plan.md` | WBS: DB-01~03 → BE-01~15 → FE-01~17 순차 실행, 의존 관계, FR 추적표, 가정(PA)·위험(K) |
+| 스타일 가이드 | `docs/9.style.md` | 스크린샷 기반 색·타이포·간격 토큰(C/T/SP/R), 일정 막대·버튼·배지 규칙(ST), 반응형(RS). 프론트 CSS 작성 시 따른다 |
 | API 명세 | `backend/swagger.yaml` | OpenAPI 3.1. docs 기반 엔드포인트·스키마·에러 코드, 미결 AQ-API |
 
 원 요구사항·문서 생성 프롬프트는 `prompt/`에 있다.

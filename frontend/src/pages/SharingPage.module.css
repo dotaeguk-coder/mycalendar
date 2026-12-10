@@ -1,0 +1,188 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: var(--sp-4);
+}
+
+.title {
+  font: var(--t-heading);
+}
+
+.error {
+  font: var(--t-small);
+  color: var(--c-error);
+}
+
+/* 모바일: 1칼럼 아코디언. 768 이상: 2x2 */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.section {
+  min-width: 0;
+  padding: var(--sp-4);
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+}
+
+.heading {
+  margin: 0;
+  font: var(--t-heading);
+}
+
+.headingButton {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.body {
+  display: none;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.body[data-open='true'] {
+  display: flex;
+}
+
+.empty {
+  color: var(--c-text-sub);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--row-min-h);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  font: var(--t-body-strong);
+  overflow-wrap: anywhere;
+}
+
+.message,
+.fullMessage {
+  flex: 1 1 8em;
+  min-width: 0;
+  color: var(--c-text-sub);
+  overflow-wrap: anywhere;
+}
+
+.message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fullMessage {
+  flex-basis: 100%;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: var(--touch-min);
+  align-items: center;
+}
+
+.row > :last-child:is(div) {
+  flex-basis: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip,
+.sharerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--badge-pad-y) var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--c-chip-bg);
+  color: var(--c-text-sub);
+  font: var(--t-small);
+}
+
+.dot {
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-radius: 50%;
+}
+
+.status {
+  display: inline-flex;
+  padding: var(--badge-pad-y) var(--sp-2);
+  border-radius: var(--r-pill);
+  font: var(--t-small);
+}
+
+.status[data-status='REQUESTED'] {
+  background: var(--st-in-progress-bg);
+  color: var(--st-in-progress-text);
+}
+
+.status[data-status='REJECTED'] {
+  background: var(--st-overdue-bg);
+  color: var(--st-overdue-text);
+}
+
+.status[data-status='CANCELED'] {
+  background: var(--st-not-started-bg);
+  color: var(--st-not-started-text);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+
+  .heading {
+    pointer-events: none;
+  }
+
+  .body,
+  .body[data-open] {
+    display: flex;
+  }
+}
