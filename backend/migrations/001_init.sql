@@ -2,11 +2,11 @@
 -- 근거: docs/7-erd.md v0.1 (부록 A). 테이블·제약의 근거 BR/FR은 7-erd.md 3~5장 참고.
 -- [가정] EQ-01 schedules.time_zone, EQ-02 users.withdrawn_at, EQ-03 refresh_tokens.expires_at 기준
 -- 원본: docs/7-schema.sql 에서 BEGIN/COMMIT만 제거 (PA-02). 트랜잭션은 scripts/migrate.ts가 건다.
--- uuidv7()은 PostgreSQL 18 내장 함수다.
+-- 기본 키는 gen_random_uuid()(UUID v4, PostgreSQL 13+ 내장)로 만든다.
 
 
 CREATE TABLE users (
-  id            uuid PRIMARY KEY DEFAULT uuidv7(),
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   login_id      text NOT NULL UNIQUE,
   password_hash text,
   display_name  text CHECK (char_length(display_name) BETWEEN 1 AND 20),
@@ -18,7 +18,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE categories (
-  id         uuid PRIMARY KEY DEFAULT uuidv7(),
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id   uuid NOT NULL REFERENCES users (id),
   name       text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 20),
   is_default boolean NOT NULL DEFAULT false,
@@ -31,7 +31,7 @@ CREATE TABLE categories (
 CREATE UNIQUE INDEX categories_one_default_uq ON categories (owner_id) WHERE is_default;
 
 CREATE TABLE schedules (
-  id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+  id                   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id             uuid NOT NULL REFERENCES users (id),
   category_id          uuid NOT NULL,
   title                text NOT NULL CHECK (char_length(title) BETWEEN 1 AND 100),
@@ -53,7 +53,7 @@ CREATE INDEX schedules_owner_start_idx ON schedules (owner_id, start_at);
 CREATE INDEX schedules_category_idx ON schedules (category_id);
 
 CREATE TABLE share_requests (
-  id            uuid PRIMARY KEY DEFAULT uuidv7(),
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   subscriber_id uuid NOT NULL REFERENCES users (id),
   sharer_id     uuid NOT NULL REFERENCES users (id),
   message       text NOT NULL,
@@ -85,7 +85,7 @@ CREATE TABLE share_request_categories (
 CREATE INDEX share_request_categories_category_idx ON share_request_categories (category_id);
 
 CREATE TABLE refresh_tokens (
-  id          uuid PRIMARY KEY DEFAULT uuidv7(),
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id     uuid NOT NULL REFERENCES users (id),
   token_hash  bytea NOT NULL UNIQUE CHECK (octet_length(token_hash) = 32),
   client_type text NOT NULL CHECK (client_type IN ('WEB', 'MOBILE')),

@@ -123,7 +123,7 @@
 
 **완료 조건**
 - [x] `7-schema.sql`이 PG18에서 오류 없이 끝나고 `\dt`에 테이블 6개(users, categories, schedules, share_requests, share_request_categories, refresh_tokens)가 보인다.
-- [x] `id`를 생략한 INSERT에 `uuidv7()` 값이 채워진다.
+- [x] `id`를 생략한 INSERT에 `gen_random_uuid()` 값(UUID v4)이 채워진다.
 - [x] '기본' 카테고리(is_default = true)가 저장되고, 조회한 이름이 '기본'으로 정확히 나온다.
 - [x] `verify-schema.sql` 실행이 오류 없이 끝나며, 아래 위반 케이스가 모두 기대한 SQLSTATE로 거부된다.
   - 같은 사용자에 기본 카테고리 2개(23505), 기본 카테고리 이름이 '기본'이 아님(23514), 같은 사용자 안 중복 이름(23505), 이름 0자·21자(23514)

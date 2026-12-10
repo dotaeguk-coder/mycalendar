@@ -27,7 +27,7 @@ INSERT INTO users (id, login_id, password_hash, display_name) VALUES
   ('00000000-0000-7000-8000-0000000000a2', 'verify_u2', 'x', 'U2'),
   ('00000000-0000-7000-8000-0000000000a3', 'verify_u3', 'x', 'U3');
 
--- id 생략: uuidv7() 기본값 확인용
+-- id 생략: gen_random_uuid() 기본값 확인용
 INSERT INTO categories (owner_id, name, is_default)
   VALUES ('00000000-0000-7000-8000-0000000000a1', '기본', true);
 INSERT INTO categories (id, owner_id, name) VALUES
@@ -38,14 +38,14 @@ DO $$
 DECLARE r categories;
 BEGIN
   SELECT * INTO r FROM categories WHERE owner_id = '00000000-0000-7000-8000-0000000000a1' AND is_default;
-  IF uuid_extract_version(r.id) IS DISTINCT FROM 7 THEN
-    RAISE EXCEPTION 'FAIL uuidv7 기본값: %', r.id;
+  IF uuid_extract_version(r.id) IS DISTINCT FROM 4 THEN
+    RAISE EXCEPTION 'FAIL gen_random_uuid 기본값: %', r.id;
   END IF;
   -- 클라이언트 인코딩과 무관하게 바이트로 비교: U&'\AE30\BCF8' = '기본'
   IF r.name <> U&'\AE30\BCF8' THEN
     RAISE EXCEPTION 'FAIL 기본 이름 깨짐: % (bytes %)', r.name, convert_to(r.name, 'UTF8');
   END IF;
-  RAISE NOTICE 'ok   uuidv7 기본값 (%), 기본 카테고리 이름', r.id;
+  RAISE NOTICE 'ok   gen_random_uuid 기본값 (%), 기본 카테고리 이름', r.id;
 END $$;
 
 -- ---------- categories ----------

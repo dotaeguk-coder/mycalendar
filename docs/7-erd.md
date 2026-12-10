@@ -2,15 +2,16 @@
 
 | 항목 | 내용 |
 |------|------|
-| 문서 버전 | v0.1 |
+| 문서 버전 | v0.2 |
 | 상태 | 초안 |
-| 최종 수정일 | 2026-12-08 |
+| 최종 수정일 | 2026-12-10 |
 
 ### 변경 이력
 
 | 버전 | 일자 | 작성자 | 변경 내용 |
 |------|------|--------|-----------|
 | v0.1 | 2026-12-08 | | 최초 작성 (초안) |
+| v0.2 | 2026-12-10 | | PK 기본값을 `uuidv7()`에서 `gen_random_uuid()`로 변경 (N-05) |
 
 > 표기: **[결정]** 도메인 정의서·PRD·구조 설계 원칙·아키텍처 다이어그램에 이미 정해진 내용 / **[가정]** 이 문서에서 권장안으로 정한 내용(근거 한 줄 포함, 확인 필요). 미결·가정 ID는 EQ-xx로 붙인다(8장).
 > 규칙·요구사항 본문은 복사하지 않고 BR/FR/NFR/원칙 ID로만 참조한다. 이 문서는 구조 설계 원칙(`5-project-principle.md`)의 N-05(DB 네이밍)·S-09(DB 제약)를 따르며, 어긋나면 8장에 적는다.
@@ -29,7 +30,7 @@
 | 항목 | 내용 |
 |---|---|
 | DBMS | PostgreSQL 18 [결정, PRD 7장] |
-| 식별자 | 모든 엔티티 테이블의 PK는 `id uuid DEFAULT uuidv7()` [결정, N-05]. 연결 테이블 1개만 복합 PK(EQ-04) |
+| 식별자 | 모든 엔티티 테이블의 PK는 `id uuid DEFAULT gen_random_uuid()` [결정, N-05]. 연결 테이블 1개만 복합 PK(EQ-04) |
 | 시각 | 절대 시각은 `timestamptz`(UTC 세션, S-13). 날짜만 필요한 반복 종료일은 `date` [결정, N-03] |
 | 열거값 | `text` + CHECK, 값은 영문 UPPER_SNAKE_CASE [결정, N-04, N-05] |
 | 파생값 | 진행 상태·일정 발생(회차)은 저장하지 않는다. 반복 일정은 1행 [결정, P-06, BR-12] |
@@ -65,7 +66,7 @@ erDiagram
     users ||--o{ refresh_tokens : "발급"
 
     users {
-        uuid id PK "uuidv7"
+        uuid id PK "gen_random_uuid"
         text login_id UK "로그인 아이디, 정확 일치"
         text password_hash "bcrypt, 탈퇴 시 NULL"
         text display_name "1~20자, 탈퇴 시 NULL"
@@ -75,7 +76,7 @@ erDiagram
     }
 
     categories {
-        uuid id PK "uuidv7"
+        uuid id PK "gen_random_uuid"
         uuid owner_id FK "users.id"
         text name "1~20자, 소유자 내 유일"
         boolean is_default "사용자당 1개"
@@ -84,7 +85,7 @@ erDiagram
     }
 
     schedules {
-        uuid id PK "uuidv7"
+        uuid id PK "gen_random_uuid"
         uuid owner_id FK "users.id"
         uuid category_id FK "categories.id, 같은 소유자"
         text title "1~100자"
@@ -101,7 +102,7 @@ erDiagram
     }
 
     share_requests {
-        uuid id PK "uuidv7"
+        uuid id PK "gen_random_uuid"
         uuid subscriber_id FK "users.id"
         uuid sharer_id FK "users.id"
         text message "1~200자, 공백만 불가"
@@ -118,7 +119,7 @@ erDiagram
     }
 
     refresh_tokens {
-        uuid id PK "uuidv7"
+        uuid id PK "gen_random_uuid"
         uuid user_id FK "users.id"
         bytea token_hash UK "SHA-256 32바이트"
         text client_type "WEB 또는 MOBILE"
@@ -136,7 +137,7 @@ erDiagram
 
 | 컬럼 | 타입 | NULL | 기본값 | 제약 | 근거 |
 |---|---|---|---|---|---|
-| id | uuid | N | uuidv7() | PK | N-05 |
+| id | uuid | N | gen_random_uuid() | PK | N-05 |
 | login_id | text | N | - | UNIQUE | FR-01 ③, BR-44 |
 | password_hash | text | Y | - | CHECK ① 참조 | NFR-05, S-05, EQ-02 |
 | display_name | text | Y | - | CHECK `char_length BETWEEN 1 AND 20`, CHECK ① 참조 | BR-48, EQ-02 |
@@ -151,7 +152,7 @@ erDiagram
 
 | 컬럼 | 타입 | NULL | 기본값 | 제약 | 근거 |
 |---|---|---|---|---|---|
-| id | uuid | N | uuidv7() | PK, UNIQUE (id, owner_id) | N-05, 복합 FK 대상 |
+| id | uuid | N | gen_random_uuid() | PK, UNIQUE (id, owner_id) | N-05, 복합 FK 대상 |
 | owner_id | uuid | N | - | FK → users.id ON DELETE RESTRICT | BR-02 |
 | name | text | N | - | CHECK `char_length BETWEEN 1 AND 20`, UNIQUE (owner_id, name) | BR-04 |
 | is_default | boolean | N | false | 부분 UNIQUE (owner_id) WHERE is_default, CHECK `NOT is_default OR name = '기본'` | BR-03, BR-05 |
@@ -164,7 +165,7 @@ erDiagram
 
 | 컬럼 | 타입 | NULL | 기본값 | 제약 | 근거 |
 |---|---|---|---|---|---|
-| id | uuid | N | uuidv7() | PK | N-05 |
+| id | uuid | N | gen_random_uuid() | PK | N-05 |
 | owner_id | uuid | N | - | FK → users.id ON DELETE RESTRICT | BR-08a, L-05 |
 | category_id | uuid | N | - | FK (category_id, owner_id) → categories(id, owner_id) ON DELETE RESTRICT | BR-05, BR-06, BR-35 |
 | title | text | N | - | CHECK `char_length BETWEEN 1 AND 100` | BR-38, FR-10 ① |
@@ -189,7 +190,7 @@ erDiagram
 
 | 컬럼 | 타입 | NULL | 기본값 | 제약 | 근거 |
 |---|---|---|---|---|---|
-| id | uuid | N | uuidv7() | PK, UNIQUE (id, sharer_id) | N-05, 복합 FK 대상 |
+| id | uuid | N | gen_random_uuid() | PK, UNIQUE (id, sharer_id) | N-05, 복합 FK 대상 |
 | subscriber_id | uuid | N | - | FK → users.id ON DELETE RESTRICT | BR-17 |
 | sharer_id | uuid | N | - | FK → users.id ON DELETE RESTRICT, CHECK `sharer_id <> subscriber_id` | BR-16, S-09 |
 | message | text | N | - | CHECK `char_length BETWEEN 1 AND 200 AND message ~ '[^[:space:]]'` | BR-15a, BR-15b |
@@ -216,7 +217,7 @@ erDiagram
 
 | 컬럼 | 타입 | NULL | 기본값 | 제약 | 근거 |
 |---|---|---|---|---|---|
-| id | uuid | N | uuidv7() | PK | N-05 |
+| id | uuid | N | gen_random_uuid() | PK | N-05 |
 | user_id | uuid | N | - | FK → users.id ON DELETE RESTRICT | NFR-14, NFR-16 |
 | token_hash | bytea | N | - | UNIQUE, CHECK `octet_length(token_hash) = 32` | NFR-14, S-04 (SHA-256) |
 | client_type | text | N | - | CHECK `IN ('WEB','MOBILE')` | NFR-14, NFR-15 |
@@ -433,7 +434,7 @@ DELETE FROM categories WHERE id = $2 AND owner_id = $1 AND NOT is_default;
 
 ```sql
 CREATE TABLE users (
-  id            uuid PRIMARY KEY DEFAULT uuidv7(),
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   login_id      text NOT NULL UNIQUE,
   password_hash text,
   display_name  text CHECK (char_length(display_name) BETWEEN 1 AND 20),
@@ -445,7 +446,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE categories (
-  id         uuid PRIMARY KEY DEFAULT uuidv7(),
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id   uuid NOT NULL REFERENCES users (id),
   name       text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 20),
   is_default boolean NOT NULL DEFAULT false,
@@ -458,7 +459,7 @@ CREATE TABLE categories (
 CREATE UNIQUE INDEX categories_one_default_uq ON categories (owner_id) WHERE is_default;
 
 CREATE TABLE schedules (
-  id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+  id                   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id             uuid NOT NULL REFERENCES users (id),
   category_id          uuid NOT NULL,
   title                text NOT NULL CHECK (char_length(title) BETWEEN 1 AND 100),
@@ -480,7 +481,7 @@ CREATE INDEX schedules_owner_start_idx ON schedules (owner_id, start_at);
 CREATE INDEX schedules_category_idx ON schedules (category_id);
 
 CREATE TABLE share_requests (
-  id            uuid PRIMARY KEY DEFAULT uuidv7(),
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   subscriber_id uuid NOT NULL REFERENCES users (id),
   sharer_id     uuid NOT NULL REFERENCES users (id),
   message       text NOT NULL,
@@ -512,7 +513,7 @@ CREATE TABLE share_request_categories (
 CREATE INDEX share_request_categories_category_idx ON share_request_categories (category_id);
 
 CREATE TABLE refresh_tokens (
-  id          uuid PRIMARY KEY DEFAULT uuidv7(),
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id     uuid NOT NULL REFERENCES users (id),
   token_hash  bytea NOT NULL UNIQUE CHECK (octet_length(token_hash) = 32),
   client_type text NOT NULL CHECK (client_type IN ('WEB', 'MOBILE')),

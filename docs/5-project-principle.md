@@ -2,15 +2,16 @@
 
 | 항목 | 내용 |
 |------|------|
-| 문서 버전 | v0.1 |
+| 문서 버전 | v0.2 |
 | 상태 | 초안 |
-| 최종 수정일 | 2026-12-08 |
+| 최종 수정일 | 2026-12-10 |
 
 ### 변경 이력
 
 | 버전 | 일자 | 작성자 | 변경 내용 |
 |------|------|--------|-----------|
 | v0.1 | 2026-12-08 | | 최초 작성 (초안) |
+| v0.2 | 2026-12-10 | | N-05 PK 기본값을 `uuidv7()`에서 `gen_random_uuid()`로 변경 |
 
 > 표기: **[결정]** 도메인 정의서·PRD에 이미 정해진 내용 / **[가정]** 이 문서에서 제안한 내용(근거 한 줄 포함, 확인 필요).
 > 원칙 ID: P(공통) / L(의존성·레이어) / N(네이밍) / T(테스트·품질) / S(설정·보안·운영). 규칙·요구사항 본문은 복사하지 않고 BR/FR/NFR/R/UC ID로만 참조한다.
@@ -96,7 +97,7 @@ flowchart LR
 | N-02 | **코드:** 변수·함수 camelCase, 타입·컴포넌트 PascalCase, 상수 UPPER_SNAKE_CASE. 함수는 동사로 시작(`findVisibleSchedules`, `expandOccurrences`), boolean은 `is/has` 접두. |
 | N-03 | **용어 매핑:** 아래 표 외의 동의어(event, task, todo, follower, viewer 등)를 쓰지 않는다. `owner`는 소유자 의미로만 쓴다(공유자에 쓰지 않음). |
 | N-04 | **열거값:** 저장·API 값은 영문 UPPER_SNAKE_CASE, 한국어 라벨은 프론트 `lib/labels.ts`에서만 붙인다. |
-| N-05 | **DB:** 테이블은 snake_case 복수형, 컬럼은 snake_case. PK는 `id`(uuid, 기본값 `uuidv7()`) [가정: PostgreSQL 18 내장, 순번 노출 없음], FK는 `<엔티티>_id`, 절대 시각은 `<이름>_at`(timestamptz), boolean은 `is_<이름>`. 상태값은 text + CHECK 제약. |
+| N-05 | **DB:** 테이블은 snake_case 복수형, 컬럼은 snake_case. PK는 `id`(uuid, 기본값 `gen_random_uuid()`) [가정: PostgreSQL 13+ 내장 UUID v4, 순번 노출 없음], FK는 `<엔티티>_id`, 절대 시각은 `<이름>_at`(timestamptz), boolean은 `is_<이름>`. 상태값은 text + CHECK 제약. |
 | N-06 | **API:** `/api/v1/<kebab-case 복수 리소스>`. 상태 전이는 `POST /<리소스>/:id/<동사>`. JSON 필드·쿼리 파라미터는 camelCase, 복수 값은 파라미터 반복(`status=OVERDUE&status=IN_PROGRESS`). 시각은 ISO 8601 UTC(`...Z`), 날짜는 `YYYY-MM-DD`. |
 | N-07 | **에러 코드:** `UPPER_SNAKE_CASE`의 `<대상>_<사유>`. 응답 형식은 `{ "error": { "code": "...", "message": "..." } }`로 통일. 타인 소유·열람 불가 리소스는 존재 여부를 숨기려 **404 `*_NOT_FOUND`**, 열람은 되지만 변경 불가인 공유 일정은 **403 `SCHEDULE_READ_ONLY`**. |
 | N-08 | 규칙을 구현한 함수에는 `// BR-40` 형태로 ID 한 줄 주석, 테스트 이름은 ID로 시작(`'BR-40 매월 31일 반복은 30일까지인 달을 건너뛴다'`). |
