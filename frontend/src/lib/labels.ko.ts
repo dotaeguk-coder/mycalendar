@@ -37,6 +37,7 @@ export const RECURRENCE_FREQUENCY_LABEL: Record<RecurrenceFrequency, string> = {
 };
 
 export const MESSAGES = {
+  LOGIN_TITLE: '일정관리',
   SESSION_EXPIRED: '다시 로그인해 주세요',
   LOAD_FAILED: '불러오지 못했습니다',
   RETRY: '다시 시도',

@@ -43,7 +43,7 @@ export function LoginPage() {
   return (
     <div className={styles.page}>
       <form className={styles.card} onSubmit={onSubmit} noValidate>
-        <h1 className={styles.logo}>MyCalendar</h1>
+        <h1 className={styles.logo}>{MESSAGES.LOGIN_TITLE}</h1>
         {state.notice && (
           <p className={styles.notice} role="status">
             {MESSAGES.SESSION_EXPIRED}

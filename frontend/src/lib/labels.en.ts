@@ -38,6 +38,7 @@ export const RECURRENCE_FREQUENCY_LABEL: Record<RecurrenceFrequency, string> = {
 };
 
 export const MESSAGES: typeof ko.MESSAGES = {
+  LOGIN_TITLE: 'Schedule Manager',
   SESSION_EXPIRED: 'Please log in again',
   LOAD_FAILED: 'Failed to load',
   RETRY: 'Retry',
